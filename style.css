@@ -1,10 +1,13 @@
+@font-face{font-family:'Mirabelle';src:url('assets/fonts/mirabelle.woff2') format('woff2'),url('assets/fonts/mirabelle.otf') format('opentype');font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:'Against';src:url('assets/fonts/against.ttf') format('truetype');font-weight:400;font-style:normal;font-display:swap}
-/* 4G Marketing */
+/* 3G Marketing */
 :root{
   --sy:clamp(56px,8vw,96px); --hg:clamp(32px,4vw,44px);
-  --ink:#0b0b0d; --card:#101012; --muted:#6b6b72;
-  --orange:#f0532a; --orange-d:#d6431c; --sky:#9fd0ee; --blue:#1d4fd8;
-  --serif:'Bodoni Moda',Georgia,serif; --sans:'Noto Sans','Helvetica Neue',system-ui,sans-serif;
+  /* paleta oficial 3G (dez/2026): 223476 · principal · apoio · neutro claro · neutro escuro */
+  --navy:#223476; --principal:#7490b7; --azul:#d1d8e5; --apoio:#d1d8e5; --creme:#f2ede5; --noite:#111b3f;
+  --ink:#111b3f; --card:#1a2553; --muted:#5b6580;
+  --orange:#d1d8e5; --orange-d:#e1e6ef; --sky:#f2ede5; --blue:#223476;
+  --serif:'Mirabelle','Bodoni Moda',Georgia,serif; --sans:'Noto Sans','Helvetica Neue',system-ui,sans-serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
@@ -410,3 +413,201 @@ h1,h2{font-optical-sizing:none;font-variation-settings:"opsz" 6;letter-spacing:.
   .hero h1{font-size:clamp(1.7rem,7.4vw,2.4rem);white-space:normal;line-height:1.15;text-wrap:balance}
   .hero h1 br{display:none}
 }
+
+/* ===== identidade 3G (dez/2026): logo novo + paleta azul/creme ===== */
+:focus-visible{outline-color:var(--principal)}
+.cc-link:focus-visible{outline-color:var(--azul)}
+
+/* títulos nas seções claras em azul da marca */
+.hero h1,.planos h2,.como h2,.depoimentos h2,.sv-head h2,.about-card h2{color:var(--navy)}
+.hero h1,.sv-head h2{color:#000}
+
+/* botões */
+.btn-orange{background:var(--navy);color:var(--creme)}
+.btn-orange:hover{background:#2d4390}
+.hero .btn-orange,.card-blue .btn-orange{background:var(--principal);color:#fff}
+.hero .btn-orange:hover,.card-blue .btn-orange:hover{background:#86a0c3}
+.plan .btn-orange{background:var(--azul);color:var(--navy)}
+.plan .btn-orange:hover{background:#e1e6ef}
+.btn-sky{background:var(--creme);color:var(--navy)}
+.btn-sky:hover{background:#fff}
+.btn-dark{background:var(--noite)}
+
+/* fundos escuros: de preto para o azul-noite */
+.nav{background:rgba(17,27,63,.78);border-color:rgba(209,216,229,.35);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}
+.acao,.step,.review,.faq-box,.bwf-card,.card-top.bwf-card{background:var(--noite)}
+.about-card .logo-mark{background:var(--noite)}
+.about-card{background:var(--creme)}
+.atend::after{background:rgba(17,27,63,.55)}
+.contato-lg{background:rgba(17,27,63,.5)}
+.contato-lg:hover,.contato-lg:focus-visible{background:rgba(17,27,63,.7)}
+.contato:hover,.contato:focus-visible{box-shadow:0 0 20px rgba(209,216,229,.25)}
+.nav .contato:hover,.nav .contato:focus-visible{background:var(--principal);border-color:var(--principal)}
+.cc-controls{background:rgba(10,16,44,.6)}
+@media (max-width:720px){
+  .nav nav{background:var(--noite)}
+  .nav nav a{border-bottom-color:#26336a}
+}
+
+/* textos secundários sobre o azul-noite */
+.acao .lead,.r-user,.faq-box .lead{color:#9aa6c4}
+.acao{background:#000}
+.plan p,.step p{color:#a9b3cf}
+.checks li{color:#dde3f0}
+details p{color:#c3cbe0}
+.avatar,.badge{background:#26336a}
+
+/* selos e detalhes */
+.plan .badge{background:var(--azul);color:var(--navy);box-shadow:0 4px 14px rgba(209,216,229,.3)}
+.planos .plan-hot:hover,.planos .plan-hot:focus-within{box-shadow:0 0 0 1px var(--azul),0 18px 44px rgba(209,216,229,.25)}
+.step .orb{filter:drop-shadow(0 0 8px rgba(209,216,229,.45))}
+.card-top .star{border-color:rgba(209,216,229,.5);background:rgba(209,216,229,.12)}
+
+/* efeitos de luz (rodapé, FAQ e cards): azul de apoio + azul principal */
+.bwf,.bwf-lite,.bwf-card{--bwf-bg:#111b3f;--bwf-bg-rgb:17,27,63;--bwf-muted:#9aa6c4;--bwf-acc:209,216,229;--bwf-lit:209,216,229;--bwf-acc2:116,144,183;--bwf-wt:#2c4488;--bwf-wf:#111b3f}
+.faq-box,.bwf-card{border-color:rgba(209,216,229,.18)}
+.bwf-tip{color:var(--navy)}
+
+/* Como funciona: a luz vai do azul principal (01) ao azul de apoio (04) */
+.steps>.step:nth-child(1){--bwf-acc:116,144,183}
+.steps>.step:nth-child(2){--bwf-acc:147,168,198}
+.steps>.step:nth-child(3){--bwf-acc:178,192,214}
+.steps>.step:nth-child(4){--bwf-acc:209,216,229}
+.steps>.step .bwf-wash{background:radial-gradient(110% 90% at 8% 0%,rgba(116,144,183,calc(.32 * (1 - var(--st)) + .06)),transparent 60%),radial-gradient(110% 90% at 92% 100%,rgba(209,216,229,calc(.26 * var(--st) + .04)),transparent 60%)}
+
+/* logo novo (3g MKT, formato quase quadrado) */
+.logo img{height:46px}
+.about-logo{width:120px;margin-left:0}
+@media (max-width:720px){.logo img{height:38px}}
+
+/* títulos na fonte da marca (Mirabelle): peso único, sem os ajustes da Bodoni */
+h1,h2,.hero h1,.faq-box h2,.about-card h2,.acao h2,.planos h2,.como h2,.depoimentos h2,.atend h2{font-weight:400;font-variation-settings:normal;letter-spacing:0}
+.bwf-word-in{font-family:'Mirabelle','Against',var(--serif)}
+
+/* cards dos planos: fundo preto; botões, destaque e luz no azul claro */
+.planos .plan.bwf-card{background:#0b0b0d;--bwf-acc:209,216,229;--bwf-acc2:116,144,183}
+.plan p{color:#a5a5ad}
+.plan .btn-sky{background:var(--azul);color:var(--navy)}
+.plan .btn-sky:hover{background:#e1e6ef}
+.planos .plan.plan-hot{border-color:var(--azul)}
+.planos .plan.bwf-card{--bwf-acc:116,144,183;--bwf-acc2:34,52,118}
+.planos .plan .btn{background:var(--principal);color:#fff}
+.planos .plan .btn:hover{background:#86a0c3}
+.planos .plan.plan-hot{border-color:var(--principal)}
+.planos .plan .badge{background:var(--principal);color:#fff;box-shadow:0 4px 14px rgba(116,144,183,.35)}
+.planos .plan-hot:hover,.planos .plan-hot:focus-within{box-shadow:0 0 0 1px var(--principal),0 18px 44px rgba(116,144,183,.35)}
+.planos .plan .bwf-glow{background:radial-gradient(circle 220px at var(--bwf-px) var(--bwf-py),rgba(var(--bwf-acc),.38),transparent 70%)}
+
+/* cards do "Como funciona": mesmo padrão dos planos */
+.steps>.step.bwf-card{background:#0b0b0d;--bwf-acc:116,144,183;--bwf-acc2:34,52,118;border:1px solid rgba(116,144,183,.45)}
+.steps>.step .bwf-wash{background:radial-gradient(120% 90% at 8% 0%,rgba(116,144,183,.14),transparent 60%),radial-gradient(80% 60% at 95% 100%,rgba(34,52,118,.22),transparent 60%)}
+.steps>.step .bwf-glow{display:block;background:radial-gradient(circle 220px at var(--bwf-px) var(--bwf-py),rgba(116,144,183,.38),transparent 70%)}
+.steps>.step .orb{color:var(--principal);filter:drop-shadow(0 0 8px rgba(116,144,183,.5))}
+.steps>.step h4{color:var(--principal)}
+.steps>.step p{color:#a5a5ad}
+
+/* cards dos serviços: mesmo padrão dos planos */
+.servicos .card-blue.bwf-card{container-type:normal;background:#0b0b0d;color:#fff;--bwf-acc:116,144,183;--bwf-acc2:34,52,118;border:1px solid rgba(116,144,183,.45)}
+.servicos .card-blue .card-top{background:none;padding-bottom:0;min-height:54px}
+.servicos .card-blue li{color:#dde3f0}
+.servicos .card-blue li::before{color:var(--principal)}
+.servicos .card-blue .star{border-color:rgba(116,144,183,.6);background:rgba(116,144,183,.14);color:var(--principal)}
+.servicos .card-blue .bwf-wash{background:radial-gradient(120% 90% at 8% 0%,rgba(116,144,183,.14),transparent 60%),radial-gradient(80% 60% at 95% 100%,rgba(34,52,118,.22),transparent 60%)}
+.servicos .card-blue .bwf-glow{display:block;background:radial-gradient(circle 220px at var(--bwf-px) var(--bwf-py),rgba(116,144,183,.38),transparent 70%)}
+
+/* menu no azul principal (vidro); título e botão da hero no azul escuro */
+.site-header .nav{background:rgba(116,144,183,.85)}
+.site-header .nav .contato{border-color:var(--noite)}
+.site-header .nav .contato:hover,.site-header .nav .contato:focus-visible{background:var(--noite);border-color:var(--noite)}
+.site-header .nav nav a.active,.site-header .nav nav a:hover{color:#fff}
+.hero h1{color:var(--noite)}
+.hero .btn-orange{background:var(--noite);color:#fff}
+.hero .btn-orange:hover{background:var(--navy)}
+@media (max-width:900px){.site-header .nav nav{background:var(--noite)}}
+
+/* mesma borda e mesmos cantos nas três seções de cards */
+.planos .plan.bwf-card:not(.plan-hot){border-color:rgba(116,144,183,.45)}
+.steps>.step.bwf-card{border-radius:16px}
+.planos .plan .bwf-wash{background:radial-gradient(120% 90% at 8% 0%,rgba(116,144,183,.14),transparent 60%),radial-gradient(80% 60% at 95% 100%,rgba(34,52,118,.22),transparent 60%)}
+.servicos .card-blue ul{padding-top:0}
+
+/* títulos das seções claras na cor do título da hero */
+.sv-head h2,.planos h2,.como h2,.depoimentos h2,.about-card h2{color:var(--noite)}
+.atend h2{color:#fff}
+
+/* depoimentos: cards pretos */
+.depoimentos .review{background:#0b0b0d;border:1px solid rgba(116,144,183,.45);border-radius:16px}
+
+/* FAQ: mesmo padrão dos cards */
+.faq .faq-box.bwf-lite{background:#0b0b0d;--bwf-bg:#0b0b0d;--bwf-acc:116,144,183;--bwf-acc2:34,52,118;border:1px solid rgba(116,144,183,.45);border-radius:16px}
+.faq .faq-box .lead{color:#a5a5ad}
+.faq .faq-box .bwf-wash{background:radial-gradient(120% 90% at 8% 0%,rgba(116,144,183,.14),transparent 60%),radial-gradient(80% 60% at 95% 100%,rgba(34,52,118,.22),transparent 60%)}
+.faq .faq-box .bwf-glow{display:block;background:radial-gradient(circle 220px at var(--bwf-px) var(--bwf-py),rgba(116,144,183,.38),transparent 70%)}
+.faq .faq-box details{border-color:rgba(116,144,183,.45)}
+.faq .faq-box summary::after{color:var(--principal)}
+
+/* quem somos: ilustração à esquerda, texto à direita, foto desfocada ao fundo */
+.about{justify-content:center;gap:clamp(32px,7vw,100px)}
+.about-bg{filter:blur(14px) brightness(.55);left:-3%;width:106%;max-width:none}
+.about-fam{position:relative;width:min(36vw,440px);height:auto;flex:none}
+.about .about-card{display:block;background:#f9f9f9;max-width:450px;padding:34px 30px}
+.about .about-card .about-logo{float:left;width:104px;margin:0 20px 6px 0}
+.about .about-card p+p{clear:left;padding-top:16px}
+.about .about-card p:first-of-type{min-height:96px;display:flow-root;align-content:center}
+@media (max-width:960px){.about{flex-direction:column;padding-top:120px}.about-fam{width:min(80vw,420px)}}
+
+/* o efeito de inclinar com o mouse fica na ilustração, não no card */
+.about-fam{transition:transform .25s ease-out,filter .35s ease;filter:drop-shadow(0 16px 30px rgba(0,0,0,.35))}
+.about-fam.is-tilt{transform:perspective(900px) translateY(-8px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));filter:drop-shadow(0 28px 40px rgba(0,0,0,.5));will-change:transform}
+
+/* CTA "Marketing que fica": proporção 16:5 (arte de fundo 1920 x 600) */
+.atend{min-height:300px;aspect-ratio:16/5;width:100%}
+.atend::after{display:none}
+.js-parallax .atend-bg,.atend-bg{top:0;height:100%;transform:none}
+.atend-copy{width:100%;gap:0;padding:16px}
+.atend-tag{margin:0;width:min(78vw,max(300px,42vw),806px);line-height:0}
+.atend-tag img{width:100%;height:auto}
+.atend .contato-lg{background:var(--noite);border-color:var(--noite);font-size:clamp(14px,1.05vw,20px);padding:clamp(12px,1.1vw,22px) clamp(24px,2.4vw,46px)}
+.atend .contato-lg:hover,.atend .contato-lg:focus-visible{background:var(--navy)}
+.atend-tag img{filter:drop-shadow(0 8px 22px rgba(17,27,63,.35))}
+.depoimentos .review{width:340px;background:#111014;border:0;border-radius:20px;padding:26px 28px;align-content:center;gap:20px}
+.depoimentos .r-body{font-weight:300;font-size:15px;line-height:1.5;color:#fff}
+.depoimentos .r-name{font:700 15px var(--sans);color:var(--principal)}
+/* depoimentos no celular: faixa como a do portfólio do Bruno (bordas em máscara, arrasto com o dedo) */
+@media (max-width:720px){
+  .depoimentos .marquees{-webkit-mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);mask-image:linear-gradient(90deg,transparent,#000 24px,#000 calc(100% - 24px),transparent);touch-action:pan-y}
+  .depoimentos .fade{display:none}
+  .depoimentos .marquee-track{animation:none}
+  .depoimentos .review{width:min(78vw,320px);padding:20px;gap:14px;border-radius:18px}
+  .depoimentos .r-body{font-size:14px}
+}
+/* menu no celular: hambúrguer que vira X e painel que desce, como no portfólio do Bruno */
+@media (max-width:720px){
+  .nav .nav-toggle{display:grid;place-items:center;width:44px;height:44px;padding:0}
+  .nav .nav-toggle span{position:relative;margin:0;width:22px;height:1.5px;border-radius:2px;background:#fff;transition:transform .3s,background .3s}
+  .nav .nav-toggle span+span{display:none}
+  .nav .nav-toggle span::before,.nav .nav-toggle span::after{content:"";position:absolute;left:0;width:22px;height:1.5px;border-radius:2px;background:#fff;transition:transform .3s}
+  .nav .nav-toggle span::before{top:-7px}
+  .nav .nav-toggle span::after{top:7px}
+  .nav.open .nav-toggle span{background:transparent}
+  .nav.open .nav-toggle span::before{transform:translateY(7px) rotate(45deg)}
+  .nav.open .nav-toggle span::after{transform:translateY(-7px) rotate(-45deg)}
+  .nav nav{display:flex;opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility 0s .25s}
+  .nav.open nav{opacity:1;visibility:visible;transform:none;transition:opacity .25s,transform .25s,visibility 0s}
+}
+/* botão Contato dentro do menu do celular: igual ao do computador */
+.nav nav a.nav-contato{display:none}
+@media (max-width:720px){
+  .nav nav a.nav-contato{display:flex;margin:14px 0 6px;padding:13px 18px;border:1px solid var(--noite);background:var(--principal);opacity:1}
+  .nav-contato .c-arrow{margin-left:auto}
+}
+/* menu aberto no celular com o mesmo vidro da barra.
+   O desfoque da barra vai para um ::before, senão o painel (filho dela) não consegue desfocar a página. */
+@media (max-width:720px){
+  .site-header .nav{backdrop-filter:none;-webkit-backdrop-filter:none}
+  .site-header .nav::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}
+  .site-header .nav nav{background:rgba(17,27,63,.78);border:1px solid rgba(209,216,229,.25);backdrop-filter:blur(10px) saturate(1.4);-webkit-backdrop-filter:blur(10px) saturate(1.4)}
+  .site-header .nav nav a:not(.nav-contato){border-bottom-color:rgba(255,255,255,.14)}
+}
+/* depoimentos com o mesmo fundo e contorno dos cards de "Como funciona" */
+.depoimentos .marquee .review{background:radial-gradient(120% 90% at 8% 0%,rgba(116,144,183,.14),transparent 60%),radial-gradient(80% 60% at 95% 100%,rgba(34,52,118,.22),transparent 60%),#0b0b0d;border:1px solid rgba(116,144,183,.45);border-radius:16px}
