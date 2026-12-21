@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,700&family=Noto+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="preload" href="assets/fonts/mirabelle.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261221">
+<link rel="stylesheet" href="style.css?v=20261223">
 <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-3g-48.png">
 <link rel="apple-touch-icon" href="assets/favicon-3g.png">
 <meta name="theme-color" content="#223476">
@@ -454,9 +454,7 @@ var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = s
   if (!canvas) return;
   var ROWS = 15, COLS = 7;                       // 15 colunas x 7 linhas de personagens na folha
   var SRC = 'assets/peeps.png';
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  // celular ou "reduzir movimento": fica a imagem estática da multidão (sem canvas)
-  if (reduced || window.matchMedia('(max-width: 720px)').matches) return;
+  // a multidão anda em qualquer aparelho, inclusive com "reduzir movimento" (o iPhone do usuário usa)
   var ctx = canvas.getContext('2d'), img = new Image();
   var stage = { w: 0, h: 0 }, scale = 1, all = [], avail = [], crowd = [], running = false, visible = false, last = 0;
   var rr = function (a, b) { return a + Math.random() * (b - a); };
@@ -488,7 +486,7 @@ var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = s
     p.y = p.startY - 10 * scale * bob;
   }
   function draw() {
-    var d = window.devicePixelRatio || 1;
+    var d = Math.min(window.devicePixelRatio || 1, 2);
     ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, canvas.width, canvas.height); ctx.scale(d, d);
     for (var i = 0; i < crowd.length; i++) {
       var p = crowd[i];
@@ -506,20 +504,26 @@ var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = s
     draw();
   }
   function resize() {
-    var d = window.devicePixelRatio || 1;
+    var d = Math.min(window.devicePixelRatio || 1, 2);
+    if (canvas.clientWidth === stage.w && canvas.clientHeight === stage.h) return;   // a barra do navegador não remonta a multidão
     stage.w = canvas.clientWidth; stage.h = canvas.clientHeight;
     canvas.width = stage.w * d; canvas.height = stage.h * d;
     var cellH = img.naturalHeight / COLS;
     scale = Math.max(0.2, Math.min(stage.h * 0.62, 320) / cellH);
     crowd = []; avail = all.slice();
-    while (avail.length) addPeep(Math.random());
+    var total = Math.min(all.length, Math.max(45, Math.round(stage.w / 9)));   // tela estreita, menos gente: mais leve
+    while (crowd.length < total) addPeep(Math.random());
+    crowd.slice().forEach(function (p) { step(p, 0); });   // posiciona antes do 1º desenho
     draw();
   }
   var start = function () {
     makePeeps(); resize();
-    if (reduced) { requestAnimationFrame(draw); setTimeout(draw, 400); }
+    // se o navegador desenhar a folha em branco (já aconteceu no Safari), fica a imagem estática
+    var faixa = ctx.getImageData(0, Math.floor(canvas.height * 0.85), canvas.width, 1).data, pintou = false;
+    for (var i = 3; i < faixa.length; i += 4) if (faixa[i]) { pintou = true; break; }
+    if (!pintou) return;
     wrap.classList.add('is-live');
-    if (!reduced) { running = true; last = performance.now(); requestAnimationFrame(frame); }
+    running = true; last = performance.now(); requestAnimationFrame(frame);
     var rz; window.addEventListener('resize', function () { clearTimeout(rz); rz = setTimeout(resize, 150); });
     new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }, { threshold: 0.01 }).observe(wrap);
   };
